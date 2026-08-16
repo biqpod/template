@@ -1,0 +1,6 @@
+{
+  "name": "Template Web App",
+  "description": "Fullstack web application template built with React, Vite, Tailwind CSS, and Capacitor support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

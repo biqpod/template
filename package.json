@@ -1,0 +1,22 @@
+{
+  "name": "fullstack-template",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "workspaces": [
+    "project-web",
+    "project-api",
+    "project-types"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c green,blue \"tsx project-api/src/index.ts\" \"npm --prefix project-web run dev.app\"",
+    "build": "npm --prefix project-types run build && npm --prefix project-web run build && node -e \"const fs=require('fs'); fs.rmSync('dist', {recursive:true, force:true}); fs.cpSync('project-web/dist', 'dist', {recursive:true});\"",
+    "preview": "npm --prefix project-web run preview",
+    "check": "npm --prefix project-web run check",
+    "lint": "npm --prefix project-web run check"
+  },
+  "dependencies": {
+    "concurrently": "^10.0.4",
+    "tsx": "^4.23.12"
+  }
+}
